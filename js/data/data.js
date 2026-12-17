@@ -48,6 +48,8 @@ let game =
     quantumProcessor: new ContentQuantumProcessors(),
     isotopes: new ContentIsotopes(),
     molecules: new ContentMolecules(),
+    elements: new ContentElements(),
+
     settings:
     {
         currentNotation: new ADNotations.StandardNotation(),
