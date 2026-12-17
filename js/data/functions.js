@@ -1,3 +1,18 @@
+const ELEMENT_SYMBOLS = [
+    "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne",
+    "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca",
+    "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn",
+    "Ga", "Ge", "As", "Se", "Br", "Kr", "Rb", "Sr", "Y", "Zr",
+    "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn",
+    "Sb", "Te", "I", "Xe", "Cs", "Ba", "La", "Ce", "Pr", "Nd",
+    "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb",
+    "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg",
+    "Tl", "Pb", "Bi", "Po", "At", "Rn", "Fr", "Ra", "Ac", "Th",
+    "Pa", "U", "Np", "Pu", "Am", "Cm", "Bk", "Cf", "Es", "Fm",
+    "Md", "No", "Lr", "Rf", "Db", "Sg", "Bh", "Hs", "Mt", "Ds",
+    "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
+];
+
 let functions =
 {
     log(m) {
@@ -11,6 +26,18 @@ let functions =
     },
     formatPercent(n, prec) {
         return n.mul(100).toFixed(prec ? prec : 0) + " %";
+    },
+    formatElement(hydrogenAmount) {
+        hydrogenAmount = new Decimal(hydrogenAmount);
+        if (hydrogenAmount.lt(1000)) {
+            return hydrogenAmount.floor().toString() + " H";
+        }
+        let tier = Math.min(Math.floor(hydrogenAmount.log10() / 3), ELEMENT_SYMBOLS.length - 1);
+        let displayValue = hydrogenAmount.div(Decimal.pow(1000, tier));
+        if (displayValue.gte(1000)) {
+            return functions.formatNumber(displayValue, 2, 2) + " " + ELEMENT_SYMBOLS[tier];
+        }
+        return displayValue.toFixed(2) + " " + ELEMENT_SYMBOLS[tier];
     },
     setStyle(name) {
         for (const el of Array.from(document.querySelectorAll("style[id*=less]"))) {
