@@ -79,6 +79,10 @@ class ContentMatter {
             total = total.add(obj.output);
         }
 
+        if (typeof game !== "undefined" && game.elements) {
+            total = total.mul(game.elements.getPointMultiplier());
+        }
+
         return total;
     }
 }
